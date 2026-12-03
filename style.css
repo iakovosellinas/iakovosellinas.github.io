@@ -1229,3 +1229,6 @@ main > .section:not(.testimonial-section):not(.contact):not(.case-section) > .co
   footer { border-top: 1px solid #000; }
 }
 
+
+/* Second and later recommendations sit under the first, sharing its label column */
+.testimonial + .testimonial { border-top: 0; padding-top: 40px; margin-top: 8px; }
