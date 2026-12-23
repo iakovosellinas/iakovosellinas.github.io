@@ -1,5 +1,6 @@
 /* Iakovos Ellinas · site scripts
-   menu, theme, active section, ways-of-working tabs, evidence explorer,
+   menu, theme, active section, plan of the page, ways-of-working tabs, evidence explorer,
+   control map,
    article filter, contact form, photo fallback, print, reveal on scroll.
    Everything is progressive: without JavaScript all content stays visible. */
 
@@ -46,7 +47,7 @@
       btn.setAttribute("aria-label", t === "dark" ? (btn.getAttribute("data-label-light") || "Switch to light mode") : (btn.getAttribute("data-label-dark") || "Switch to dark mode"));
       btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
     }
-    if (meta) meta.setAttribute("content", t === "dark" ? "#111111" : "#0f2440");
+    if (meta) meta.setAttribute("content", "#0c0b09");
   }
   apply(root.getAttribute("data-theme") || "light");
   if (!btn) return;
@@ -71,6 +72,56 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section[id]").forEach(function (sec) { obs.observe(sec); });
+})();
+
+/* The plan of the page. While the hero scrolls away the wall shrinks into the header
+   mark, and from then on each bastion fills when its section is reached. */
+(function () {
+  var root = document.documentElement;
+  var mark = document.querySelector(".plan-mark");
+  var marks = mark ? Array.prototype.slice.call(mark.querySelectorAll(".m-b")) : [];
+  var secs = marks.map(function (m) { return document.getElementById(m.getAttribute("data-s")); });
+  var fly = document.querySelector(".plan-fly"), box = document.querySelector(".plan"), hero = document.querySelector(".hero");
+  if (!mark || !box || !fly || !secs[0]) return;
+  var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var gates = box.querySelector(".gates"), photo = box.querySelector(".exhibit");
+  var texts = fly.querySelectorAll("text, .p-rays");
+  var g = null, queued = false;
+
+  function measure() {
+    var b = box.getBoundingClientRect(), y = window.pageYOffset, m = mark.getBoundingClientRect();
+    var cy = b.top + y + b.height / 2, my = m.top + m.height / 2;
+    /* it lands when its centre reaches the header, so it only has to move sideways */
+    g = { cx: b.left + b.width / 2, w: b.width, mx: m.left + m.width / 2, mw: m.width,
+          from: Math.max(0, cy - window.innerHeight * 0.5), to: cy - my };
+    draw();
+  }
+  function draw() {
+    queued = false;
+    var y = window.pageYOffset, line = y + window.innerHeight * 0.55;
+    secs.forEach(function (s, i) { marks[i].classList.toggle("on", s.getBoundingClientRect().top + y <= line); });
+    if (still || !g.mw) return;
+    var p = Math.min(1, Math.max(0, (y - g.from) / Math.max(1, g.to - g.from)));
+    /* the star spans 880 of the 1200 units of the drawing */
+    var scale = 1 + (g.mw / (g.w * 880 / 1200) - 1) * p;
+    fly.style.transform = p === 0 ? "" : "translateX(" + ((g.mx - g.cx) * p).toFixed(1) + "px) scale(" + scale.toFixed(4) + ")";
+    fly.classList.toggle("is-flying", p > 0.5);
+    var fade = String(Math.max(0, 1 - p * 3));
+    if (gates) gates.style.opacity = fade;
+    if (photo) photo.style.opacity = String(Math.max(0, 1 - p * 4));
+    for (var i = 0; i < texts.length; i++) texts[i].style.opacity = p === 0 ? "" : fade;
+    root.classList.toggle("is-docked", p >= 1);
+    fly.style.visibility = p >= 1 ? "hidden" : "";
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  if (!still) {
+    root.classList.add("js-fly");
+    if (window.pageYOffset < 40) root.classList.add("js-draw");
+  }
+  measure();
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
 })();
 
 /* Small helper: arrow-key movement inside a set of tabs */
@@ -172,7 +223,11 @@ function ieTabKeys(tabs, select) {
     b.setAttribute("role", "tab");
     b.setAttribute("aria-controls", "ev-detail");
     b.textContent = name;
-    b.addEventListener("click", function () { select(i); });
+    b.addEventListener("click", function () {
+      select(i);
+      /* on a phone the answer sits below the list: bring it into view */
+      if (detail.getBoundingClientRect().top > window.innerHeight * 0.7) detail.scrollIntoView({ block: "center" });
+    });
     caps.appendChild(b);
     tabs.push(b);
   });
@@ -218,6 +273,104 @@ function ieTabKeys(tabs, select) {
   if (sec) sec.classList.add("has-explorer");
   select(0);
   ieTabKeys(tabs, select);
+})();
+
+/* Control map: the table becomes a map with one line per linked requirement
+   (the table stays for print and no-JS) */
+(function () {
+  var wrap = document.querySelector(".cm-wrap");
+  var table = wrap && wrap.querySelector(".cm-table");
+  if (!table) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var fws = Array.prototype.slice.call(table.querySelectorAll("thead th"), 1).map(function (th) { return th.textContent.trim(); });
+  var rows = Array.prototype.map.call(table.querySelectorAll("tbody tr"), function (tr) {
+    return {
+      id: tr.querySelector(".cm-id").textContent, name: tr.querySelector(".cm-name").textContent,
+      cells: Array.prototype.map.call(tr.querySelectorAll("td"), function (td) {
+        var none = td.querySelector(".cm-none");
+        return none ? { n: 0, text: none.getAttribute("aria-label") } : { n: td.textContent.split(", ").length, text: td.textContent };
+      })
+    };
+  });
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+  var map = el("div", "cm"), now = el("p", "cm-now"), nowName = el("span"), nowCount = el("small");
+  nowName.lang = "en";
+  now.setAttribute("aria-live", "polite");
+  now.appendChild(nowName); now.appendChild(nowCount);
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "cm-lines"); svg.setAttribute("aria-hidden", "true");
+  var list = el("div", "cm-list");
+  list.setAttribute("role", "tablist"); list.setAttribute("aria-orientation", "vertical");
+  list.setAttribute("aria-label", wrap.getAttribute("data-pick"));
+  var panelBox = el("div", "cm-panel"); panelBox.id = "cm-panel";
+  panelBox.setAttribute("role", "tabpanel"); panelBox.setAttribute("tabindex", "0");
+  var tabs = rows.map(function (r, i) {
+    var b = el("button", "cm-ctl"), s = el("span", "", r.name); s.lang = "en";
+    b.type = "button"; b.id = "cm-ctl-" + i;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "cm-panel");
+    b.appendChild(s); b.appendChild(el("b", "", r.id));
+    b.addEventListener("click", function () { select(i); });
+    list.appendChild(b);
+    return b;
+  });
+  var items = fws.map(function (f) {
+    var d = el("dl", "cm-fw"), dd = el("dd");
+    d.appendChild(el("dt", "", f)); d.appendChild(dd); panelBox.appendChild(d);
+    return { box: d, dd: dd };
+  });
+  [now, svg, list, panelBox].forEach(function (n) { map.appendChild(n); });
+
+  var current = 0, paths = [];
+  function draw() {
+    var o = map.getBoundingClientRect();
+    if (!o.width) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    paths = [];
+    var ends = items.map(function (it) { var b = it.box.getBoundingClientRect(); return { x: b.left - o.left + 4, y: it.box.firstChild.getBoundingClientRect().top - o.top + 15 }; });
+    rows.forEach(function (r, i) {
+      var t = tabs[i].getBoundingClientRect(), x = tabs[i].lastChild.getBoundingClientRect().right - o.left + 6, y = t.top - o.top + t.height / 2;
+      r.cells.forEach(function (c, j) {
+        for (var q = 0; q < c.n; q++) {
+          var off = (q - (c.n - 1) / 2) * 3.4, e = ends[j], mid = (x + e.x) / 2;
+          var p = document.createElementNS(NS, "path");
+          p.setAttribute("d", "M" + x + " " + (y + off * 0.5) + "C" + mid + " " + (y + off) + " " + mid + " " + (e.y + off) + " " + e.x + " " + (e.y + off));
+          paths.push({ el: p, i: i });
+          svg.appendChild(p);
+        }
+      });
+    });
+    paint();
+  }
+  function paint() {
+    paths.forEach(function (p) { if (p.i === current) { p.el.setAttribute("class", "on"); svg.appendChild(p.el); } else p.el.removeAttribute("class"); });
+  }
+  function select(n) {
+    current = n;
+    var total = 0, used = 0;
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", i === n ? "true" : "false");
+      t.setAttribute("tabindex", i === n ? "0" : "-1");
+    });
+    rows[n].cells.forEach(function (c, j) {
+      var dd = items[j].dd;
+      dd.textContent = "";
+      c.text.split(", ").forEach(function (ref, q) { if (q) dd.appendChild(document.createTextNode(", ")); dd.appendChild(el("span", "", ref)); });
+      items[j].box.classList.toggle("is-none", !c.n);
+      total += c.n; if (c.n) used++;
+    });
+    panelBox.setAttribute("aria-labelledby", tabs[n].id);
+    nowName.textContent = rows[n].id + " " + rows[n].name;
+    nowCount.textContent = wrap.getAttribute("data-count").replace("{n}", total).replace("{f}", used);
+    draw();
+  }
+  wrap.parentNode.insertBefore(map, wrap);
+  wrap.closest("section").classList.add("has-map");
+  select(0);
+  ieTabKeys(tabs, select);
+  window.addEventListener("resize", draw);
+  window.addEventListener("load", draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 
 /* Insights: filter by series */
@@ -319,7 +472,7 @@ function ieTabKeys(tabs, select) {
 (function () {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var items = document.querySelectorAll(".section h2, .mode-tabs, .modes, .pillar, .ev-explorer, .path, .tl-item, .case-card, .showcase, .record, .cert, .testimonial, .insight, .contact-form, .decision");
+  var items = document.querySelectorAll(".edge, .section h2, .cm, .mode-tabs, .modes, .pillar, .ev-explorer, .path, .tl-item, .case-card, .showcase, .record, .cert, .testimonial, .insight, .contact-form, .decision");
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.remove("reveal-wait"); obs.unobserve(en.target); }
