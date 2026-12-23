@@ -1,6 +1,7 @@
 Fonts in this folder are self-hosted subsets of:
 
 - Commissioner, Copyright 2019 The Commissioner Project Authors (https://github.com/kosbarts/Commissioner)
+- GFS Neohellenic, Copyright (c) Takis Katsoulidis and George D. Matthiopoulos (gfs@greekfontsociety.gr), 1993-2001
 
 Files taken from the Fontsource packages (https://fontsource.org).
 All are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
