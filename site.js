@@ -275,6 +275,80 @@ function ieTabKeys(tabs, select) {
   ieTabKeys(tabs, select);
 })();
 
+/* Incidents on the walls: one wall, eleven controls, three incidents.
+   The bastions of the controls that matter light up (without JS the three
+   incidents are simply listed one after the other). */
+(function () {
+  var box = document.querySelector(".inc");
+  var plan = document.querySelector(".plan-svg");
+  if (!box || !plan) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var cases = Array.prototype.slice.call(box.querySelectorAll(".inc-case"));
+  var ids = box.getAttribute("data-controls").split(" ");
+  function svgEl(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); parent.appendChild(e); return e; }
+
+  var bar = document.createElement("div");
+  bar.className = "mode-tabs inc-tabs";
+  bar.setAttribute("role", "tablist");
+  bar.setAttribute("aria-label", box.getAttribute("data-pick"));
+
+  var wall = document.createElement("div");
+  wall.className = "inc-wall";
+  wall.setAttribute("aria-hidden", "true");
+  var svg = svgEl("svg", "", wall);
+  svg.setAttribute("viewBox", "-424 -428 848 838");
+  Array.prototype.forEach.call(plan.querySelectorAll(".p-ground, .p-curtain"), function (n) {
+    svgEl("path", n.getAttribute("class"), svg).setAttribute("d", n.getAttribute("d"));
+  });
+  var towers = {};
+  Array.prototype.forEach.call(plan.querySelectorAll(".p-b"), function (b, i) {
+    var g = svgEl("g", "inc-b", svg), a = -Math.PI / 2 + i * 2 * Math.PI / 11;
+    svgEl("path", "", g).setAttribute("d", b.querySelector("path").getAttribute("d"));
+    var t = svgEl("text", "", g);
+    t.setAttribute("x", (Math.cos(a) * 246).toFixed(1));
+    t.setAttribute("y", (Math.sin(a) * 240 + 10).toFixed(1));
+    t.setAttribute("text-anchor", "middle");
+    t.textContent = ids[i];
+    towers[ids[i]] = g;
+  });
+  var num = svgEl("text", "inc-num", svg), of = svgEl("text", "inc-of", svg);
+  num.setAttribute("y", "28"); of.setAttribute("y", "76");
+  num.setAttribute("text-anchor", "middle"); of.setAttribute("text-anchor", "middle");
+  of.textContent = box.getAttribute("data-of");
+
+  var tabs = cases.map(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "mode-tab"; b.id = "inc-tab-" + i;
+    b.textContent = c.getAttribute("data-tab");
+    b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "inc-" + i);
+    b.addEventListener("click", function () { select(i); });
+    c.id = "inc-" + i;
+    c.setAttribute("role", "tabpanel"); c.setAttribute("tabindex", "0"); c.setAttribute("aria-labelledby", b.id);
+    Array.prototype.forEach.call(c.querySelectorAll("[data-c]"), function (li) {
+      var g = towers[li.getAttribute("data-c")];
+      li.addEventListener("mouseenter", function () { g.classList.add("is-hot"); });
+      li.addEventListener("mouseleave", function () { g.classList.remove("is-hot"); });
+    });
+    bar.appendChild(b);
+    return b;
+  });
+  function select(n) {
+    var on = Array.prototype.map.call(cases[n].querySelectorAll("[data-c]"), function (li) { return li.getAttribute("data-c"); });
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", i === n ? "true" : "false");
+      t.setAttribute("tabindex", i === n ? "0" : "-1");
+      cases[i].hidden = i !== n;
+    });
+    ids.forEach(function (id) { towers[id].classList.toggle("is-on", on.indexOf(id) > -1); towers[id].classList.remove("is-hot"); });
+    num.textContent = on.length;
+  }
+  box.insertBefore(wall, box.firstChild);
+  box.insertBefore(bar, wall);
+  box.classList.add("is-live");
+  select(0);
+  ieTabKeys(tabs, select);
+})();
+
 /* Control map: the table becomes a map with one line per linked requirement
    (the table stays for print and no-JS) */
 (function () {
@@ -472,7 +546,7 @@ function ieTabKeys(tabs, select) {
 (function () {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var items = document.querySelectorAll(".edge, .section h2, .cm, .mode-tabs, .modes, .pillar, .ev-explorer, .path, .tl-item, .case-card, .showcase, .record, .cert, .testimonial, .insight, .contact-form, .decision");
+  var items = document.querySelectorAll(".edge, .section h2, .inc-wall, .cm, .mode-tabs, .modes, .pillar, .ev-explorer, .path, .tl-item, .case-card, .showcase, .record, .cert, .testimonial, .insight, .contact-form, .decision");
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.remove("reveal-wait"); obs.unobserve(en.target); }
