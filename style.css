@@ -365,6 +365,9 @@ button { font: inherit; color: inherit; }
 .cert-small .cert { display: grid; grid-template-columns: 108px 1fr; grid-template-rows: auto 1fr; border: 0; padding: 0; gap: 4px 18px; align-content: start; align-items: start; }
 .cert-small .cert-img { height: 82px; grid-row: 1 / span 2; }
 .cert-small h3 { font-size: 21px; }
+.cert-link { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: .16em; transition: text-decoration-thickness .2s; }
+.cert-link:hover { text-decoration-thickness: 3px; }
+.cert-verify { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .cert-doc { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 30px; margin: 36px 0 0; padding-top: 24px; border-top: 1px solid var(--line); align-items: start; }
 .cert-doc img { width: 100%; height: auto; display: block; }
 .cert-doc h3 { font-size: 27px; margin: 2px 0 6px; }
