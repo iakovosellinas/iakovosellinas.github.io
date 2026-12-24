@@ -69,7 +69,7 @@
   </script>
 
   <!-- ?v= forces browsers to load the new stylesheet instead of a cached old one -->
-  <link rel="stylesheet" href="style.css?v=20261224b" />
+  <link rel="stylesheet" href="style.css?v=20261224c" />
 </head>
 
 <body>
@@ -283,7 +283,7 @@
             <ul class="inc-ctls" aria-label="Controls and the evidence I would ask for">
               <li data-c="A.5.22"><b>A.5.22</b><div><p class="inc-ask">The provider’s service reports, and who reads them</p><p class="inc-ref"><span lang="en">Monitoring, review and change management of supplier services</span></p><p class="inc-ref inc-art"><span>DORA Art. 28</span> <span>NIS2 Art. 21(2)(d)</span></p></div></li>
               <li data-c="A.5.23"><b>A.5.23</b><div><p class="inc-ask">The exit plan, and when it was last reviewed</p><p class="inc-ref"><span lang="en">Information security for use of cloud services</span></p><p class="inc-ref inc-art"><span>DORA Art. 28, 30</span> <span>NIS2 Art. 21(2)(d)</span></p></div></li>
-              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">Who decides, who calls the provider, who speaks to customers</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 17, 23</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
+              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">Who decides, who calls the provider, who speaks to customers</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 14, 17</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
               <li data-c="A.5.30"><b>A.5.30</b><div><p class="inc-ask">Recovery targets for each service, and the last test result</p><p class="inc-ref"><span lang="en">ICT readiness for business continuity</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 12</span> <span>NIS2 Art. 21(2)(c)</span> <span>GDPR Art. 32</span></p></div></li>
               <li data-c="A.8.13"><b>A.8.13</b><div><p class="inc-ask">A restore from a copy kept outside the provider</p><p class="inc-ref"><span lang="en">Information backup</span></p><p class="inc-ref inc-art"><span>DORA Art. 12</span> <span>NIS2 Art. 21(2)(c)</span> <span>GDPR Art. 32</span></p></div></li>
               <li data-c="A.8.14"><b>A.8.14</b><div><p class="inc-ask">The failover design, and proof that it has been tried</p><p class="inc-ref"><span lang="en">Redundancy of information processing facilities</span></p><p class="inc-ref inc-art"><span>DORA Art. 7, 12</span> <span>NIS2 Art. 21(2)(c)</span> <span>GDPR Art. 32</span></p></div></li>
@@ -291,30 +291,30 @@
             <div class="inc-clock">
               <h4>Who has to be told, and by when</h4>
               <dl>
-                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it.</dd></div>
-                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive), then a notification within <strong>72 hours</strong>.</dd></div>
-                <div><dt>GDPR <small>Art. 33, 34</small></dt><dd><span>Anyone who decides how personal data is used</span>Losing access to personal data can be a breach too. If it puts people at risk, tell the data protection authority within <strong>72 hours</strong>.</dd></div>
+                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it. If it is classified later than that, the 4 hours still apply.</dd></div>
+                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus, except financial entities covered by DORA</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive) and a notification within <strong>72 hours</strong>, both counted from when you became aware of it.</dd></div>
+                <div><dt>GDPR <small>Art. 33, 34</small></dt><dd><span>Anyone who decides how personal data is used</span>Losing access to personal data can be a breach too, even for a while. Record it. Unless a risk to people is unlikely, tell the data protection authority within <strong>72 hours</strong> of becoming aware.</dd></div>
               </dl>
             </div>
           </div>
           <div class="inc-case" data-tab="Supplier breach">
             <div class="inc-story">
               <h3>A supplier leaks your customers’ data</h3>
-              <p>It is Friday afternoon. The company that runs your customer support writes that someone copied a database with your customers’ names and contact details.</p>
+              <p>It is Friday afternoon. The company that runs your customer support platform writes that someone copied a database with your customers’ names and contact details.</p>
               <p class="inc-q"><span>My first question</span> What exactly did they hold for us, and when did we find out?</p>
             </div>
             <ul class="inc-ctls" aria-label="Controls and the evidence I would ask for">
               <li data-c="A.5.20"><b>A.5.20</b><div><p class="inc-ask">The contract clause that says how fast they must tell you</p><p class="inc-ref"><span lang="en">Addressing information security within supplier agreements</span></p><p class="inc-ref inc-art"><span>DORA Art. 30</span> <span>NIS2 Art. 21(2)(d)</span> <span>GDPR Art. 28</span></p></div></li>
               <li data-c="A.5.22"><b>A.5.22</b><div><p class="inc-ask">The last supplier review, and what was done about its findings</p><p class="inc-ref"><span lang="en">Monitoring, review and change management of supplier services</span></p><p class="inc-ref inc-art"><span>DORA Art. 28</span> <span>NIS2 Art. 21(2)(d)</span></p></div></li>
-              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">A contact list that works on a Friday evening</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 17, 23</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
-              <li data-c="A.5.34"><b>A.5.34</b><div><p class="inc-ask">The record of processing: which data they held, and why</p><p class="inc-ref"><span lang="en">Privacy and protection of PII</span></p><p class="inc-ref inc-art"><span>GDPR Art. 5, 24</span></p></div></li>
+              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">A contact list that works on a Friday evening</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 14, 17</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
+              <li data-c="A.5.34"><b>A.5.34</b><div><p class="inc-ask">The record of processing: which data they held, and why</p><p class="inc-ref"><span lang="en">Privacy and protection of PII</span></p><p class="inc-ref inc-art"><span>GDPR Art. 5, 24, 30</span></p></div></li>
               <li data-c="A.8.16"><b>A.8.16</b><div><p class="inc-ask">Alerts on the supplier’s access to your own systems</p><p class="inc-ref"><span lang="en">Monitoring activities</span></p><p class="inc-ref inc-art"><span>DORA Art. 9, 10</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
             </ul>
             <div class="inc-clock">
               <h4>Who has to be told, and by when</h4>
               <dl>
-                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it.</dd></div>
-                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive), then a notification within <strong>72 hours</strong>.</dd></div>
+                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it. If it is classified later than that, the 4 hours still apply.</dd></div>
+                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus, except financial entities covered by DORA</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive) and a notification within <strong>72 hours</strong>, both counted from when you became aware of it.</dd></div>
                 <div><dt>GDPR <small>Art. 33, 34</small></dt><dd><span>Anyone who decides how personal data is used</span>Unless a risk to people is unlikely, tell the authority within <strong>72 hours</strong> of becoming aware. If the risk is high, tell the customers as well. The supplier must inform you without undue delay.</dd></div>
               </dl>
             </div>
@@ -326,9 +326,9 @@
               <p class="inc-q"><span>My first question</span> Can we restore without paying, and how do we know?</p>
             </div>
             <ul class="inc-ctls" aria-label="Controls and the evidence I would ask for">
-              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">The incident plan, and the date of the last exercise</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 17, 23</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
+              <li data-c="A.5.24"><b>A.5.24</b><div><p class="inc-ask">The incident plan, and the date of the last exercise</p><p class="inc-ref"><span lang="en">Information security incident management planning and preparation</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 14, 17</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
               <li data-c="A.5.30"><b>A.5.30</b><div><p class="inc-ask">The order in which systems come back, agreed with the business</p><p class="inc-ref"><span lang="en">ICT readiness for business continuity</span></p><p class="inc-ref inc-art"><span>DORA Art. 11, 12</span> <span>NIS2 Art. 21(2)(c)</span> <span>GDPR Art. 32</span></p></div></li>
-              <li data-c="A.8.7"><b>A.8.7</b><div><p class="inc-ask">Malware protection coverage, with the servers it leaves out</p><p class="inc-ref"><span lang="en">Protection against malware</span></p><p class="inc-ref inc-art"><span>DORA RTS Art. 11</span></p></div></li>
+              <li data-c="A.8.7"><b>A.8.7</b><div><p class="inc-ask">Malware protection coverage, with the servers it leaves out</p><p class="inc-ref"><span lang="en">Protection against malware</span></p><p class="inc-ref inc-art"><span>DORA RTS 2024/1774 Art. 11</span> <span>NIS2 Art. 21(2)(e)</span></p></div></li>
               <li data-c="A.8.8"><b>A.8.8</b><div><p class="inc-ask">Open critical vulnerabilities, with their age and owner</p><p class="inc-ref"><span lang="en">Management of technical vulnerabilities</span></p><p class="inc-ref inc-art"><span>DORA Art. 9, 25</span> <span>NIS2 Art. 21(2)(e)</span></p></div></li>
               <li data-c="A.8.13"><b>A.8.13</b><div><p class="inc-ask">A restore test, and one copy the attacker cannot reach</p><p class="inc-ref"><span lang="en">Information backup</span></p><p class="inc-ref inc-art"><span>DORA Art. 12</span> <span>NIS2 Art. 21(2)(c)</span> <span>GDPR Art. 32</span></p></div></li>
               <li data-c="A.8.16"><b>A.8.16</b><div><p class="inc-ask">The alerts of the days before, and what was done with them</p><p class="inc-ref"><span lang="en">Monitoring activities</span></p><p class="inc-ref inc-art"><span>DORA Art. 9, 10</span> <span>NIS2 Art. 21(2)(b)</span></p></div></li>
@@ -336,14 +336,14 @@
             <div class="inc-clock">
               <h4>Who has to be told, and by when</h4>
               <dl>
-                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it.</dd></div>
-                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive), then a notification within <strong>72 hours</strong>.</dd></div>
-                <div><dt>GDPR <small>Art. 33, 34</small></dt><dd><span>Anyone who decides how personal data is used</span>Encrypted files are a loss of access, and the data may have been copied too. Unless a risk to people is unlikely, tell the authority within <strong>72 hours</strong>.</dd></div>
+                <div><dt>DORA <small>Art. 19</small></dt><dd><span>Financial entities</span>If the incident is classified as major: first notification within <strong>4 hours</strong> of that decision, and at most <strong>24 hours</strong> after becoming aware of it. If it is classified later than that, the 4 hours still apply.</dd></div>
+                <div><dt>NIS2 <small>Art. 23</small></dt><dd><span>Essential and important entities in Cyprus, except financial entities covered by DORA</span>If the incident is significant: early warning within <strong>6 hours</strong> in Cyprus (24 in the Directive) and a notification within <strong>72 hours</strong>, both counted from when you became aware of it.</dd></div>
+                <div><dt>GDPR <small>Art. 33, 34</small></dt><dd><span>Anyone who decides how personal data is used</span>Encrypted files are a loss of access, and the data may have been copied too. Unless a risk to people is unlikely, tell the authority within <strong>72 hours</strong> of becoming aware. If the risk is high, tell the people affected as well.</dd></div>
               </dl>
             </div>
           </div>
         </div>
-        <p class="cm-note inc-note">Fictional incidents. The links between controls and articles are indicative and come from the EU GRC Workbench. The deadlines are simplified and follow <a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj" target="_blank" rel="noopener">Regulation (EU) 2025/301</a>, <a href="https://dsa.cy/images/pdf-upload/Decision-281-2026.pdf" target="_blank" rel="noopener" hreflang="el">Decision 281/2026</a> of the Digital Security Authority (in Greek) and Articles 33 and 34 of the GDPR, as of December 2026.</p>
+        <p class="cm-note inc-note">Fictional incidents. The links between controls and articles are indicative and based on the EU GRC Workbench. The deadlines are simplified: they cover only the first reports, and later reports follow. They are based on <a href="https://eur-lex.europa.eu/eli/reg_del/2025/301/oj" target="_blank" rel="noopener">Delegated Regulation (EU) 2025/301</a>, <a href="https://cylaw.org/nomoi/arith/2025_1_060.pdf" target="_blank" rel="noopener" hreflang="el">Law 60(I)/2025</a> and <a href="https://dsa.cy/images/pdf-upload/Decision-281-2026.pdf" target="_blank" rel="noopener" hreflang="el">Decision 281/2026</a> of the Digital Security Authority (both in Greek), and Articles 33 and 34 of the GDPR, as of December 2026.</p>
         <!-- incidents:end -->
         <h3 class="sub-h map-h">One control, many rules</h3><p class="section-label map-label">From ISO 27001 to the regulations</p>
         <p class="section-intro">Choose an ISO/IEC 27001 control and see which articles and criteria it supports. This is how I read regulation: start from what the organisation already does, then find what is still missing.</p>
@@ -743,6 +743,6 @@
     <p>© 2026 Iakovos Ellinas · Information Security &amp; Technology Consultant · Nicosia, Cyprus</p>
   </footer>
 
-  <script src="site.js?v=20261224b" defer></script>
+  <script src="site.js?v=20261224c" defer></script>
 </body>
 </html>
